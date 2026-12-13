@@ -69,3 +69,12 @@ node tests/deepmaster.cjs
 妹の声のモデルは同じ HTS Voice “Mei”。６本を録り直し、助詞までつながる文を途中で切らず、呼びかけ・問いかけ・和解で話速と語尾を分けました。「宛てた」「二人分」「兄／兄さん」などの読みを検証し、拍のつながりを保ったまま、音高を小さく調整しています。台詞に掛けていたエコーを外し、台詞を自動再生する場合はカットイン音を重ねません。
 
 音源は、実行時に音声サービスへ接続しない同梱MP3。release/render_story_voice.py はオフライン再生成用の開発スクリプトで、ゲーム本体への依存追加はありません。FFmpegの再復号で６本の音量とピーク、表示文と音声原稿の対応を確認。音声モデルと許諾文は v14 と同じです。
+
+## v16：Irodori-TTS の日本語ボイス
+
+妹の6台詞を speech.cpp v0.18.0 と Irodori-TTS v5-Small Q8_0 で再合成。実在の人の録音ではなく、モデル自身で作った一つの架空の声を全シーンの基準にしています。字幕そのままの台詞に対して、序章では近くから問いかけ、取引では声を抑えて決意を伝え、再会ではほっとした声で間を置くよう、場面ごとに演技を指定しました。
+
+- 制作時：CPUでWAVを生成し、FFmpegで音量をそろえてMP3に変換。Kanariaの日本語書き起こしで、発話完了と台詞の欠落・反復を確認しました。自動書き起こしは演技の自然さやアクセントの完全な評価ではありません。
+- 配布時：生成済みMP3を同梱するだけ。起動時にTTS、モデルのダウンロード、音声サービスへの接続は不要。既存のセーブ、音量設定、オフライン再生に影響しません。
+- 出典：[speech.cpp v0.18.0](https://github.com/nyosegawa/speech.cpp/tree/v0.18.0)、[Aratakoのモデルカード](https://huggingface.co/Aratako/Irodori-TTS-v5-Small)、[変換済みGGUF・ライセンス](https://huggingface.co/sakasegawa/Irodori-TTS-v5-Small-GGUF)、[音声クレジット](../dist/story/irodori-credits.txt)。
+- 開発専用：release/render_story_irodori.py で、手元に用意した speech 実行ファイル、Irodori Q8_0、同じモデルで合成した架空の声の参照を指定して再生成できます。release/master_story_irodori.py に生成WAVの場所と出力先を渡すとMP3を整音します。

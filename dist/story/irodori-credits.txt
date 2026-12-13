@@ -1,0 +1,17 @@
+HUSH ／ 妹の音声
+
+このゲームの台詞は、架空の人物のためにテキストから合成した声です。
+実在の人物の録音から声を再現していません。全6本を同じ合成声で制作しました。
+ゲームに含まれるのは完成したMP3のみで、モデルや実行ファイルは配布していません。
+
+合成ランタイム: nyosegawa/speech.cpp v0.18.0 (MIT)
+https://github.com/nyosegawa/speech.cpp/tree/v0.18.0
+
+合成モデル: Aratako / Irodori-TTS-v5-Small (MIT)
+https://huggingface.co/Aratako/Irodori-TTS-v5-Small
+
+GGUF変換: sakasegawa / Irodori-TTS-v5-Small-GGUF, Q8_0
+https://huggingface.co/sakasegawa/Irodori-TTS-v5-Small-GGUF
+コーデック: Aratako / Semantic-DACVAE-Japanese-32dim (MIT)
+基礎コーデック: Meta / dacvae-watermarked (Apache-2.0)
+モデルの詳しい利用条件・ライセンスは上記モデルカードを参照。
