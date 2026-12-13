@@ -1,0 +1,16 @@
+// Build a standalone preview from the exact shipped HTML and ordered CSS / JS.
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm')
+const src=path.join(__dirname,'..','dist')
+const read=f=>fs.readFileSync(path.join(src,f),'utf8')
+const output=process.argv[2];if(!output)throw Error('node release/bundle.cjs /absolute/HUSH.html')
+let document=read('index.html')
+document=document.replace(/<link rel="stylesheet" href="([a-z-]+\.css)">/g,(_,f)=>'<style>'+read(f).replaceAll('</style>','<\\/style>')+'</style>')
+const order=[]
+document=document.replace(/<script src="([a-z-]+\.js)"><\/script>/g,(_,f)=>{order.push(f);return ''})
+assert(order.includes('campaign.js')&&order.includes('undertow.js')&&order.at(-1)==='controller.js')
+const bundle=order.map(f=>'// '+f+'\n'+read(f)).join('\n;\n')
+new vm.Script(bundle,{filename:'HUSH-bundle.js'})
+document=document.replace('</html>',()=>'<script>'+bundle.replaceAll('</script','<\\/script')+'</script>\n</html>')
+assert(!/rel="stylesheet"|<script src=/.test(document),'standalone still refers to local assets')
+fs.writeFileSync(output,document)
+console.log(order.length+' scripts, '+Buffer.byteLength(document)+' bytes')

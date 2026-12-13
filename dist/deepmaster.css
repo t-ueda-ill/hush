@@ -1,0 +1,25 @@
+.vowEntry,.vowActive{display:flex;align-items:center;gap:10px;text-align:left;width:100%;font-size:13px;letter-spacing:.02em;padding:11px 10px;background:#10262f;border:1px solid #44626b}
+.vowEntry span{flex:1;color:#c7dddd;font-size:12px}
+.vowPanel{width:min(580px,100%);padding-top:0}
+.vowPanel h3{margin:8px 0}
+.vowInfo,.vowPanel details{font-size:13px;color:#c2dada;line-height:1.75;margin-block:10px}
+.vowGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.vowGrid button{display:flex;flex-direction:column;text-align:left;gap:6px;padding:12px;background:#10313b;border:1px solid #28505e;letter-spacing:0}
+.vowGrid button:disabled{opacity:.66}
+.vowGrid button[aria-pressed=true]{background:#194951;border-color:#89f8e6}
+.vowGrid span{font-size:12px;color:#c4dfde;line-height:1.55}
+.vowGrid b,.vowPanel summary{font-size:14px}
+.vowGrid em{font-size:11px;color:#ffcb9f;margin-top:auto}
+.vowActive{position:sticky;top:0;z-index:1;gap:6px;padding:5px}
+.vowActive div{flex:1}
+.vowActive button{border:1px solid #45727c;padding:12px 8px;letter-spacing:0}
+.vowActive button:last-child{background:#81eddb;color:#06222a;font-weight:bold}
+.vowActive span{display:block;font-size:11px;color:#e8dbca;margin-top:3px}
+.vowPanel summary{cursor:pointer;padding-block:10px;color:#76ecdf}
+.vowPanel details div{padding:8px 0;border-top:1px solid #6dcfdd44}
+@media(max-width:460px){
+ .vowGrid button{padding:9px}
+ .vowGrid b,.vowInfo,.vowEntry,.vowActive{font-size:12px}
+ .vowActive button{padding:12px 5px}
+}
+@media(max-height:390px){.vowActive{position:static}}

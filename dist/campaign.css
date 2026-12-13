@@ -1,0 +1,32 @@
+.chart{width:min(540px,100%);scrollbar-color:#376875 transparent;scrollbar-width:thin;font-size:14px}
+.chart h3{margin:7px 0 8px;letter-spacing:.07em;font:500 clamp(23px,6vw,33px)/1.45 "Yu Mincho","Hiragino Mincho ProN",serif}
+.chartLine{font:15px/1.85 "Yu Mincho","Hiragino Mincho ProN",serif;color:#ffebcc}
+.chart nav{margin-top:15px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.chart nav button{letter-spacing:.02em;padding:8px 2px;background:#10323c;color:#b5dedc;border-bottom:2px solid transparent}
+.chart nav span{display:block;font:12px monospace;margin-top:4px}
+.chart nav button[aria-pressed=true],.chart .trialSwitch[aria-pressed=true]{color:#8fffee;background:#10515b;border-color:#7af4da}
+.chartGate,.chartNote{font-size:13px;line-height:1.65;padding:11px 0;color:#ffc48f}
+.chartNote{color:#b0d2d2}
+.chartRow{display:flex;width:100%;align-items:center;text-align:left;gap:15px;border-bottom:1px solid #8cd7eb2e;padding:10px 6px;letter-spacing:.04em}
+.chartRow:hover,.chartRow:focus-visible{background:#163b43}
+.chartRow i,.chartRoute i{font:14px monospace;color:#81e9de}
+.chartRow small{display:block;color:#b0cdcf;letter-spacing:.02em;font:12px/1.5 sans-serif;margin-top:2px}
+.chartRow strong{margin-left:auto;color:#ffd190;font:17px monospace}
+.chartRow:disabled{opacity:.64}
+.chartRow:disabled strong{font-size:12px;letter-spacing:0}
+.chartBoss{border:1px solid #ffc47f5e;color:#ffe9c5;background:linear-gradient(100deg,#8f483139,transparent)}
+.chartRoute{margin:16px 0;display:flex;flex-wrap:wrap;gap:7px 12px;font-size:13px}
+.chartRoute span{white-space:nowrap}
+.chartRoute i{margin-right:5px;font-size:12px}
+.chart .dailyGear{line-height:1.75}
+.chart p{margin:15px 0;letter-spacing:.03em;font-size:14px}
+.chart .trialSwitch{display:block;width:100%;border:1px solid #65acb46b;padding:14px 6px;font-size:13px;color:#e2f3f3;letter-spacing:0}
+.chartGoal{font-size:12px;letter-spacing:.03em;color:#bff5f2}
+.chart .how{white-space:nowrap}
+@media(max-width:460px){
+ .chartLine,.chart p{font-size:13px}
+ .chartRow{padding:7px 4px}
+ .chartNote,.chartGate{font-size:12px}
+ .chart .go{width:55vw;font-size:14px;padding-inline:14px}
+ .chart .how{margin-left:14px}
+}
