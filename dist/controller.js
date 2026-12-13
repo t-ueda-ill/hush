@@ -65,12 +65,14 @@ tap.onclick=e=>{if(!e.detail)fireMoving(true)}
 all.onclick=e=>{if(!e.detail)fireMoving(false)}
 onblur=()=>{drag=null;quickPointer=null;keys={}}
 $('pause').onclick=pause
-document.onvisibilitychange=()=>{if(document.hidden&&state==='play')pause()}
+document.onvisibilitychange=()=>{if(!document.hidden)return;if(state==='play')pause();else if(state==='story')stopStoryAudio()}
 onkeydown=e=>{
  keys[e.code]=true
  if(e.repeat)return
  if(state==="chapter"&&["Space","Enter","Escape"].includes(e.code)){e.preventDefault();descend();return}
  if(e.code==='Escape'){
+  if(state==='story'){e.preventDefault();storyCancel();return}
+  if(state==='storyArchive'){home();return}
   if(state==='catalog')backBook()
   else if(state==='album')radio()
   else if(state==='radio'||state==='settings'||state==='practice'||state==='campaign'||state==='help'||state==='log'||state==='pick')home()
@@ -110,7 +112,7 @@ function pause(){
 function resume(){screen('play')}
 
 const actions={
- ...releaseActions,...rushActions,...(typeof masterActions==='undefined'?{}:masterActions),...(typeof requestActions==='undefined'?{}:requestActions),...(typeof campaignActions==='undefined'?{}:campaignActions),goUndertow:()=>goUndertow(),
+ ...releaseActions,...rushActions,...(typeof storyActions==='undefined'?{}:storyActions),...(typeof masterActions==='undefined'?{}:masterActions),...(typeof requestActions==='undefined'?{}:requestActions),...(typeof campaignActions==='undefined'?{}:campaignActions),goUndertow:()=>goUndertow(),
  radio,tune,album,listen,changeSide,
  home,help,logbook,catalog,backBook,picker,choose,start:()=>chapter(1),buy,chooseSlot,next:()=>chapter(lv+1),descend,
  resume,toggleRelease,leave:()=>finish(false),

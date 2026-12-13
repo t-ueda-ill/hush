@@ -108,6 +108,7 @@ function campaign(){
  const hint=!opened?'前章の主を討つと、この章が開きます。':chartRank(last)?ending:n>=need?'最終契約が開きました。主を倒してください。':'あと'+(need-n)+'件達成すると、章の主に挑めます。'
  screen('campaign','<article class="chart"><small>鈴の航路　／　'+campaignCount()+' / 30　★ '+stars+'　✦ '+seals+'</small>'+
  '<h3>'+title+'</h3><div class="chartLine">'+line+'</div>'+
+ (opened?'<button class="logs" data-action="storyChapter" data-index="'+chartPage+'">章の幕間を読む</button>':'')+
  '<nav aria-label="章の選択">'+chartBooks.map(([a,b],i)=>'<button data-action="chartTab" aria-pressed="'+(i===chartPage)+'" data-index="'+i+'">第'+(i+1)+'章<span>'+ (chartClears(i)+Number(!!chartRank(b)))+' / '+(b-a+1)+'</span></button>').join('')+'</nav>'+
  '<div class="chartGate">'+hint+'</div>'+
  contracts.slice(first,last+1).map(c=>'<button class="chartRow'+(c.boss?' chartBoss':'')+'" data-action="contract" data-index="'+c.id+'" '+(chartOpen(c)?'':'disabled')+'><i>'+chartNo(c.id)+'</i><span>'+c.name+'<small>'+rules[c.rule][0]+'　/　'+chartDuration(c)+'</small></span><strong>'+(chartOpen(c)?chartReward(c)||'›':'未開放')+'</strong></button>').join('')+
@@ -123,12 +124,13 @@ function contract(i,trial=false){
  const option=chartRank(i)?'<button class="trialSwitch" data-action="trialSwitch" aria-pressed="'+chartTrial+'">'+(chartTrial?'✦ 裏契約　／　通常に戻す':'裏契約に切り替え　／　深度＋・区間回復なし')+'</button>':''
  screen('contract','<article class="chart"><small>契約 '+chartNo(i)+'　／　'+(chartTrial?'裏契約':chartDuration(c))+'</small>'+
  '<h3>'+c.name+'</h3><div class="chartLine">'+c.line+'</div>'+
+ (typeof hushContracts==='undefined'||!hushContracts[i]?'':'<div class="story-beat">'+hushContracts[i]+'</div>')+
  '<div class="chartRoute">'+c.legs.map((leg,j)=>'<span><i>'+chartNo(j)+'</i>'+chartZone(leg)+'</span>').join('')+'</div>'+
  '<div class="dailyGear">'+icon(c.form)+'<div><b>'+forms[c.form][0]+'　／　'+attacks[c.form][0]+'</b><br>全音：'+pairs(c.items).map(k=>recipes[k][0]).join('・')+'</div></div>'+
  '<p><b>'+rules[c.rule][0]+'</b>　'+rules[c.rule][1]+'<br>'+
  '各区間 '+c.duration+'秒を生き延び'+(c.boss?'、最後に主を倒す。':'る。')+(chartTrial?'深度＋。区間回復なし。':'区間を抜けると体力＋２。')+
  '<br><b>'+(chartTrial?'✦':'★')+' '+chartGoal(c)+'</b> で追加の印'+(result?'<br>自己最高 '+result.best+' 点　／　達成時の最高 '+result.master:'')+'</p>'+
- option+'<section><button class="go" data-action="sail" data-index="'+i+'">'+(chartTrial?'裏契約に挑む':'契約を受ける')+'<span>⟶</span></button><button class="how" data-action="campaign">海図へ</button></section></article>')
+ option+'<section><button class="go" data-action="acceptContract" data-index="'+i+'">'+(chartTrial?'裏契約に挑む':'契約を受ける')+'<span>⟶</span></button><button class="how" data-action="campaign">海図へ</button></section></article>')
 }
 function sail(i){
  const c=contracts[i]
@@ -194,8 +196,10 @@ let chartAdvance=null
 function nextContract(i){
  if(state!=='contractEnd'||!chartAdvance||chartAdvance.id!==i)return
  const {trial}=chartAdvance
+ const cross=contracts[i].book!==chartPage
  chartAdvance=null;chartFocus=i;chartTrial=trial
- sail(i)
+ if(cross&&typeof storySail==='function')storySail(contracts[i],()=>sail(i),()=>contract(i,trial))
+ else sail(i)
 }
 function endContract(win){
  const b=broadcast,c=b.contract,value=contractMetric()
@@ -215,7 +219,7 @@ function endContract(win){
  const nextJob=win?ahead.find(t=>b.trial?chartRank(t.id)&&!campaignSave.results[t.id]?.seal:!chartRank(t.id)):null
  chartAdvance=nextJob?{id:nextJob.id,trial:b.trial}:null
  const queue=nextJob?['次の'+(b.trial?'裏':'')+'契約：'+nextJob.name,'nextContract',nextJob.id]:['海図へ戻る','campaign']
- const secondary=[['同じ契約に再挑戦','sail',c.id],...(nextJob?[['海図へ戻る','campaign']]:[])]
+ const secondary=[['同じ契約に再挑戦','sail',c.id],...(win&&c.id===contracts.length-1?[['後日譚を読む','storyEpilogue']]:[]),...(nextJob?[['海図へ戻る','campaign']]:[])]
  screen('contractEnd','<article class="chart"><small>契約 '+chartNo(c.id)+'　／　'+c.name+'</small><h3>'+
  (!win?'契約未達':rank===2?b.trial?'✦ 裏の印を獲得':'★ 追加目標達成':'契約達成')+'</h3>'+
  '<div class="chartLine">'+message+'</div><p>'+cargoGoals[c.metric]+'　'+value+' / '+c.target+'<br>'+score+' 点　／　自己最高 '+row.best+' 点<br>'+

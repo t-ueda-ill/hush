@@ -1,5 +1,7 @@
 function screen(s,html=''){
  const prior=state,focus=document.activeElement?.dataset?.action,focusIndex=document.activeElement?.dataset?.index
+ if(prior==='story'&&s!=='story'&&typeof stopStoryAudio==='function')stopStoryAudio(false)
+ if(s==='story')document.body?.classList?.toggle('story-still',reducedEffects())
  if(s!=='album')playing=-1
  state=s;dock.hidden=s!=='play';switchTrack();ui.className=s==='home'||s==='play'?'':'modal';ui.innerHTML=html
  $('brand').style.visibility=s==='home'?'visible':'hidden';$('pause').hidden=s!=='play';$('foot').hidden=s!=='home';$('foot').style.display=s==='home'?'flex':'none';hud.hidden=s!=='play';drag=null;keys={};quickPointer=null
@@ -17,7 +19,7 @@ function home(){
  screen('home','<div class="intro"><div class="home-kicker">ABYSSAL EDITION</div><h1>HUSH</h1><h2>静寂密売人</h2><p>音は武器にも通貨にもなる。<br>今撃つか、次の闇市まで残すか。</p>'+
  '<div class="home-nav"><button class="home-route dive-route" data-action="picker"><small>01 / DIVE</small><b>通常潜航</b><span>６層と異潮の分岐</span></button>'+navigationBadge()+'</div>'+
  radioBadge()+
- '<div class="home-tools"><button class="logs" data-action="practice">潜航訓練室</button><button class="logs" data-action="rushMenu">海底主連戦</button><button class="logs" data-action="master">深海の誓約</button><button class="logs" data-action="help">遊び方</button><button class="logs" data-action="logbook">潜航記録</button><button class="logs" data-action="catalog">共鳴図鑑 <span>'+seen.size+' / '+Object.keys(recipes).length+'</span></button><button class="logs" data-action="settings">設定・バックアップ</button></div></div>')
+ '<div class="home-tools"><button class="logs" data-action="storyArchive">沈んだ記録</button><button class="logs" data-action="practice">潜航訓練室</button><button class="logs" data-action="rushMenu">海底主連戦</button><button class="logs" data-action="master">深海の誓約</button><button class="logs" data-action="help">遊び方</button><button class="logs" data-action="logbook">潜航記録</button><button class="logs" data-action="catalog">共鳴図鑑 <span>'+seen.size+' / '+Object.keys(recipes).length+'</span></button><button class="logs" data-action="settings">設定・バックアップ</button></div></div>')
  $('foot').innerHTML='<span>◈ BEST '+String(record).padStart(6,'0')+'</span><span>DEPTH / −6,000 M</span>'
 }
 function help(){

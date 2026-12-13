@@ -47,6 +47,7 @@ function fixtures(){
 // main chart before running the reverse-difficulty contracts in sequence.
 const run=boot()
 run(String.raw`
+senses.story=false // gameplay result navigation without the optional first-time cut-ins
 for(const trial of [false,true]){
  actions.campaign();actions.contract(0)
  if(trial)actions.trialSwitch()

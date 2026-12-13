@@ -53,3 +53,13 @@ node tests/requests.cjs
 node tests/deepmaster.cjs
 ```
 連戦の自動試遊は各16回の固定操作。三楽章は16回、無音の四楽章は2回クリアできた。人によるクリア率の見積もりではない。
+
+## v14：沈んだ記録
+
+「鈴の航路」を妹の視点で追う序章、４章、後日譚の計６場面と、30契約それぞれの追加文を収録。名前を失う代わりに声を渡し直す物語で、通常潜航の３つの結末は変更しない。章の初回は出撃前から進める。再戦・既読は演出を挟まず、「沈んだ記録」で読み返せる。後日譚は最終契約の初勝利後に結果画面から読める。
+
+各場面にイラスト１枚（本作専用にAI生成）と、台詞１本の日本語合成音声を同梱。全台詞のフルボイスではない。物語・音声自動再生の切替、独立した音量、停止、字幕、スキップと出撃取消に対応。単体版には画像と音声も埋め込み、オフラインで動く。バックアップは既読情報を統合し、従来の進行と記録を残す。
+
+妹の音声：HTS Voice “Mei” ([MMDAgent Project Team](http://www.mmdagent.jp/)) © 2009–2013, Nagoya Institute of Technology, Department of Computer Science。 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)、[同梱の許諾文](../dist/story/mei-license.txt)。Open JTalk で合成、話速・音程を調整し整音した。BGM・効果音はゲーム内の合成を継続使用。
+
+`node tests/story.cjs` で初回・既読・スキップ・再挑戦・音量・ミュート・バックアップを検証する。

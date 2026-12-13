@@ -80,6 +80,7 @@ function normalizedBackup(raw){
  if(typeof sanitizeCampaign==='function')out.Campaign=sanitizeCampaign(src.Campaign)
  if(typeof sanitizeRush==='function')out.Rush=sanitizeRush(src.Rush)
  if(typeof sanitizeMaster==='function')out.Master=sanitizeMaster(src.Master)
+ if(typeof sanitizeStory==='function')out.Story=sanitizeStory(src.Story)
  return out
 }
 const unique=(a,b)=>[...new Set([...a,...b])]
@@ -95,9 +96,10 @@ function mergeBackup(a,b){
  if(a.Campaign&&b.Campaign&&typeof mergeCampaign==='function')m.Campaign=mergeCampaign(a.Campaign,b.Campaign)
  if(a.Rush&&b.Rush&&typeof mergeRush==='function')m.Rush=mergeRush(a.Rush,b.Rush)
  if(a.Master&&b.Master&&typeof mergeMaster==='function')m.Master=mergeMaster(a.Master,b.Master)
+ if(typeof sanitizeStory==='function')m.Story=sanitizeStory([...(a.Story||[]),...(b.Story||[])])
  return m
 }
-const backupFields=['Best','Rep','Log','Chords','Radio','Campaign','Endings','Rush','Master']
+const backupFields=['Best','Rep','Log','Chords','Radio','Campaign','Endings','Rush','Master','Story']
 function currentBackup(){
  return normalizedBackup(Object.fromEntries(backupFields.map(k=>[k,readSave(k,null)])))
 }
@@ -113,13 +115,16 @@ function settings(){
  screen('settings','<article class="release-panel"><small>SAFE HOUSE</small><h3>設定とバックアップ</h3>'+
   '<button class="card" data-action="toggleSenses"><b>画面の揺れ・点滅を減らす</b><strong>'+(reducedEffects()?'ON':'OFF')+'</strong><span>弾幕の予告や危険色はそのまま残ります。</span></button>'+
   '<div class="audio-sliders"><label>BGM <input id="music-level" type="range" min="0" max="100" value="'+preferenceVolume('music')+'"><output id="music-out">'+preferenceVolume('music')+'%</output></label>'+
-  '<label>効果音 <input id="fx-level" type="range" min="0" max="100" value="'+preferenceVolume('fx')+'"><output id="fx-out">'+preferenceVolume('fx')+'%</output></label></div>'+
+  '<label>効果音 <input id="fx-level" type="range" min="0" max="100" value="'+preferenceVolume('fx')+'"><output id="fx-out">'+preferenceVolume('fx')+'%</output></label>'+
+  '<label>物語の音声 <input id="voice-level" type="range" min="0" max="100" value="'+preferenceVolume('voice')+'"><output id="voice-out">'+preferenceVolume('voice')+'%</output></label></div>'+
+  '<button class="card" data-action="storySetting" data-index="0"><b>初回のカットイン</b><strong>'+(storyEnabled()?'ON':'OFF')+'</strong><span>OFFでも「沈んだ記録」から読めます。</span></button>'+
+  '<button class="card" data-action="storySetting" data-index="1"><b>カットインの音声を自動再生</b><strong>'+(storyAutoplay()?'ON':'OFF')+'</strong><span>OFFでも「音声を聞く」で再生できます。</span></button>'+
   '<h4>記録を持ち出す</h4><p>記録はこのブラウザーに保存されます。端末を替える前にバックアップを保存してください。</p>'+
   '<button class="card" data-action="exportBackup">バックアップをダウンロード</button>'+
   '<label class="backup-picker">バックアップを読み込む<input id="restoreFile" type="file" accept=".json,application/json"></label>'+
   '<p id="backupStatus" role="status">読み込むだけでは記録は変わりません。</p>'+
   '<button id="mergeButton" class="card" data-action="confirmRestore" hidden>今の記録と統合する</button>'+btn('タイトルへ','home')+'</article>')
- for(const k of ['music','fx'])$(k+'-level').oninput=e=>{
+ for(const k of ['music','fx','voice'])$(k+'-level').oninput=e=>{
   senses[k]=Math.max(0,Math.min(100,Number(e.target.value)||0))
   $(k+'-out').textContent=senses[k]+'%';save(PREF_KEY,senses);updateAudioLevels()
  }
@@ -165,6 +170,7 @@ function confirmRestore(){
  if(typeof campaignSave!=='undefined')campaignSave=sanitizeCampaign(readSave('Campaign',null))
  if(typeof rushSave!=='undefined')rushSave=sanitizeRush(readSave('Rush',null))
  if(typeof masterSave!=='undefined')masterSave=sanitizeMaster(readSave('Master',null))
+ if(typeof storySeen!=='undefined')storySeen=sanitizeStory(readSave('Story',null))
  pendingRestore=null;$('mergeButton').hidden=true
  $('backupStatus').textContent='記録を統合しました。'
 }
