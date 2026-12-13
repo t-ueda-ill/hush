@@ -1,0 +1,8 @@
+HUSH / 妹の音声
+VOICEVOX:雨晴はう
+VOICEVOX CORE 0.17.1 / 音声モデル 0.17.1 / ノーマル (10)
+使用しているのは本編専用に合成・編集した台詞であり、音源モデル・公式立ち絵は含みません。
+音声は本編内での利用を前提とし、素材としての再利用は以下の利用規約に従ってください。
+
+VOICEVOX 利用規約: https://voicevox.hiroshiba.jp/term/
+雨晴はう 利用規約: https://amehau.com/rules/amehare-hau-rule

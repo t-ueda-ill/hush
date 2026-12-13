@@ -76,7 +76,7 @@ node tests/deepmaster.cjs
 
 - 制作時：CPUでWAVを生成し、FFmpegで音量をそろえてMP3に変換。Kanariaの日本語書き起こしで、発話完了と台詞の欠落・反復を確認しました。自動書き起こしは演技の自然さやアクセントの完全な評価ではありません。
 - 配布時：生成済みMP3を同梱するだけ。起動時にTTS、モデルのダウンロード、音声サービスへの接続は不要。既存のセーブ、音量設定、オフライン再生に影響しません。
-- 出典：[speech.cpp v0.18.0](https://github.com/nyosegawa/speech.cpp/tree/v0.18.0)、[Aratakoのモデルカード](https://huggingface.co/Aratako/Irodori-TTS-v5-Small)、[変換済みGGUF・ライセンス](https://huggingface.co/sakasegawa/Irodori-TTS-v5-Small-GGUF)、[音声クレジット](../dist/story/irodori-credits.txt)。
+- 出典：[speech.cpp v0.18.0](https://github.com/nyosegawa/speech.cpp/tree/v0.18.0)、[Aratakoのモデルカード](https://huggingface.co/Aratako/Irodori-TTS-v5-Small)、[変換済みGGUF・ライセンス](https://huggingface.co/sakasegawa/Irodori-TTS-v5-Small-GGUF)、[音声クレジット](https://github.com/t-ueda-ill/hush/blob/417bca8f30c5e9270c1cd020ee15cb5f7401931a/dist/story/irodori-credits.txt)。
 - 開発専用：release/render_story_irodori.py で、手元に用意した speech 実行ファイル、Irodori Q8_0、同じモデルで合成した架空の声の参照を指定して再生成できます。release/master_story_irodori.py に生成WAVの場所と出力先を渡すとMP3を整音します。
 
 ## v17：妹の声を演じ直し
@@ -84,3 +84,9 @@ node tests/deepmaster.cjs
 幼さの残る架空の少女として、Irodori-TTS の Voice Design で声を設計し直しました。序章の最初の呼びかけでは、怖さを押して声を出し、短く返事を待つように指定。中盤はためらいを残し、取引から先は少し勇気を出し、再会では緊張がほどける方向に演出しました。台本・字幕・進行は変更しません。
 
 開発時に release/render_story_irodori.py の --anchor b で採用テイクの序章と合成声の参照を生成し、同じ参照を --reference に指定して残り5場面を演じ分けます。出荷音源は release/master_story_irodori.py が作るMP3です。ゲームには実在の人の音声、TTSランタイム、モデルは含みません。
+
+## v18：妹の声を別の音声ライブラリで再収録
+
+- 以前の音声のピッチ補正ではなく、「VOICEVOX:雨晴はう」に全6台詞を変更。演技は序章の控えめな呼びかけと音声のない約0.6秒の間、終章の緊張がほどけた話し方で差を付け、本文・字幕は変更していません。
+- [雨晴はう公式の音声利用規約](https://amehau.com/rules/amehare-hau-rule)と[VOICEVOX利用規約](https://voicevox.hiroshiba.jp/term/)に従い、ゲーム内および同梱のクレジットに明記。完成音声のみ配信し、モデルやランタイム、公式イラストは配信しません。
+- 再収録には `release/render_story_hau.py` を使用。ローカルに VOICEVOX CORE 0.17.1（Python API）、同版VVMの `0.vvm`、VOICEVOX ONNX Runtime 1.23.2、Open JTalk UTF-8 辞書 1.11、FFmpeg を用意し、`--onnxruntime --dict --vvm --story-data dist/story-data.js --out <書き出し先>` を指定します。旧版スクリプトは履歴用。

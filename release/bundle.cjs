@@ -11,11 +11,11 @@ assert(order.includes('campaign.js')&&order.includes('undertow.js')&&order.at(-1
 const media={}
 for(const key of ['prologue','book0','book1','book2','book3','epilogue']){
  for(const [ext,mime] of [['webp','image/webp'],['mp3','audio/mpeg']]){
-  const name='story/'+key+(ext==='mp3'?'-sister':'')+'.'+ext
+  const name='story/'+key+(ext==='mp3'?'-sister-hau':'')+'.'+ext
   media[name]='data:'+mime+';base64,'+fs.readFileSync(path.join(src,name)).toString('base64')
  }
 }
-media['story/irodori-credits.txt']='data:text/plain;charset=utf-8;base64,'+fs.readFileSync(path.join(src,'story/irodori-credits.txt')).toString('base64')
+media['story/voicevox-credits.txt']='data:text/plain;charset=utf-8;base64,'+fs.readFileSync(path.join(src,'story/voicevox-credits.txt')).toString('base64')
 const bundle='globalThis.HUSH_INLINE_MEDIA='+JSON.stringify(media)+';\n'+order.map(f=>'// '+f+'\n'+read(f)).join('\n;\n')
 new vm.Script(bundle,{filename:'HUSH-bundle.js'})
 document=document.replace('</html>',()=>'<script>'+bundle.replaceAll('</script','<\\/script')+'</script>\n</html>')
