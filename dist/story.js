@@ -31,7 +31,7 @@ function storyVoice(){
  if(muted||!preferenceVolume('voice')){storyNote('音をオンにし、設定の「物語の音声」を上げてください。');return}
  if(typeof Audio!=='function'){storyNote('この環境では音声を再生できません。台詞は画面で読めます。');return}
  const k=storySession.list[0]
- const player=new Audio(storyPath('story/'+k+'.mp3'))
+ const player=new Audio(storyPath('story/'+k+'-v2.mp3'))
  storyAudio=player;player.volume=preferenceVolume('voice')/100
  const still=()=>storyAudio===player&&state==='story'
  player.onended=()=>{if(still()){storyAudio=null;storyNote('音声の再生が終わりました。')}}
@@ -55,10 +55,11 @@ function storyOne(){
  '<div class="story-controls"><div class="story-audio"><button data-action="storyVoice">▷ 音声を聞く</button><button data-action="storyStop">停止</button><span id="storyAudioState" role="status"></span></div>'+
  '<section><button class="go" data-action="storyContinue">'+(last?s.label:'次の場面へ')+'</button>'+
  (s.auto?'<div><button class="how" data-action="storySkip">演出を飛ばす</button><button class="how" data-action="storyCancel">出撃を取り消す</button></div>':'')+'</section></div></article>')
+ const autoplay=storyAutoplay()&&!muted&&preferenceVolume('voice')
+ if(autoplay){storyVoice();return}
  if(!muted&&typeof effectBus!=='undefined'&&effectBus&&k==='epilogue'){
   for(const [f,delay] of [[196,0],[203,.19],[196,.62]])voice(f,.36,.024,f*.79,'sine',audio.currentTime+delay)
  }else if(!muted){tone(196,.65,.022,146);tone(392,.84,.018,294)}
- if(storyAutoplay()&&!muted&&preferenceVolume('voice'))storyVoice()
 }
 function beginStory(ids,done,label,cancel){
  const list=sanitizeStory(ids)
@@ -98,7 +99,7 @@ function storyArchive(){
  screen('storyArchive','<article class="chart story-archive"><small>STORY LOG　／　'+seen+' / 6</small><h3>沈んだ記録</h3>'+
  '<p>「鈴の航路」で深海をたどる妹の物語。各章の解放後に読み返せます。</p>'+
  sceneKeys.map((k,i)=>{const open=storyIsOpen(i);return '<button class="chartRow" data-action="storyReplay" data-index="'+i+'"'+(open?'':' disabled')+'><i>'+String(i+1).padStart(2,'0')+'</i><span>'+(open?hushScenes[k].title:'未開放')+'</span><strong>'+(open?storySeen.includes(k)?'既読':'読む':'')+'</strong></button>'}).join('')+
- '<details class="story-credits"><summary>音声とイラストのクレジット</summary><p>妹の音声：HTS Voice "Mei"（MMDAgent Project Team / 名古屋工業大学 © 2009–2013）、<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>。Open JTalk で音声を合成し、話速・音程を調整して整音しました。<a href="'+storyPath('story/mei-license.txt')+'" download="Mei-ライセンス.txt">音声モデルの許諾文</a></p><p>場面イラスト：本作向けにAIで生成。</p></details>'+
+ '<details class="story-credits"><summary>音声とイラストのクレジット</summary><p>妹の音声：HTS Voice "Mei"（MMDAgent Project Team / 名古屋工業大学 © 2009–2013）、<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>。Open JTalk で合成し、息継ぎ・抑揚・間を場面ごとに調整しました。<a href="'+storyPath('story/mei-license.txt')+'" download="Mei-ライセンス.txt">音声モデルの許諾文</a></p><p>場面イラスト：本作向けにAIで生成。</p></details>'+
  resultActions(['鈴の航路へ','campaign'],[['タイトルへ','home']])+'</article>')
 }
 function storyReplay(i){

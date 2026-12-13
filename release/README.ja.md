@@ -63,3 +63,9 @@ node tests/deepmaster.cjs
 妹の音声：HTS Voice “Mei” ([MMDAgent Project Team](http://www.mmdagent.jp/)) © 2009–2013, Nagoya Institute of Technology, Department of Computer Science。 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)、[同梱の許諾文](../dist/story/mei-license.txt)。Open JTalk で合成、話速・音程を調整し整音した。BGM・効果音はゲーム内の合成を継続使用。
 
 `node tests/story.cjs` で初回・既読・スキップ・再挑戦・音量・ミュート・バックアップを検証する。
+
+## v15：日本語音声の再演出
+
+妹の声のモデルは同じ HTS Voice “Mei”。６本を録り直し、助詞までつながる文を途中で切らず、呼びかけ・問いかけ・和解で話速と語尾を分けました。「宛てた」「二人分」「兄／兄さん」などの読みを検証し、拍のつながりを保ったまま、音高を小さく調整しています。台詞に掛けていたエコーを外し、台詞を自動再生する場合はカットイン音を重ねません。
+
+音源は、実行時に音声サービスへ接続しない同梱MP3。release/render_story_voice.py はオフライン再生成用の開発スクリプトで、ゲーム本体への依存追加はありません。FFmpegの再復号で６本の音量とピーク、表示文と音声原稿の対応を確認。音声モデルと許諾文は v14 と同じです。

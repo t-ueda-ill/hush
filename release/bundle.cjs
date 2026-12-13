@@ -11,7 +11,7 @@ assert(order.includes('campaign.js')&&order.includes('undertow.js')&&order.at(-1
 const media={}
 for(const key of ['prologue','book0','book1','book2','book3','epilogue']){
  for(const [ext,mime] of [['webp','image/webp'],['mp3','audio/mpeg']]){
-  const name='story/'+key+'.'+ext
+  const name='story/'+key+(ext==='mp3'?'-v2':'')+'.'+ext
   media[name]='data:'+mime+';base64,'+fs.readFileSync(path.join(src,name)).toString('base64')
  }
 }
