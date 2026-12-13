@@ -44,6 +44,7 @@ def master(wav,out):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("recordings",type=pathlib.Path);p.add_argument("out",type=pathlib.Path)
+    p.add_argument("--suffix",default="sister")
     p.add_argument("--scenes",nargs="+",choices=KEYS,default=KEYS)
     a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
-    print(json.dumps({k:master(a.recordings/(k+"-irodori.wav"),a.out/(k+"-irodori.mp3")) for k in a.scenes},indent=2))
+    print(json.dumps({k:master(a.recordings/(k+"-irodori.wav"),a.out/(k+"-"+a.suffix+".mp3")) for k in a.scenes},indent=2))

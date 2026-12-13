@@ -31,7 +31,7 @@ function storyVoice(){
  if(muted||!preferenceVolume('voice')){storyNote('音をオンにし、設定の「物語の音声」を上げてください。');return}
  if(typeof Audio!=='function'){storyNote('この環境では音声を再生できません。台詞は画面で読めます。');return}
  const k=storySession.list[0]
- const player=new Audio(storyPath('story/'+k+'-irodori.mp3'))
+ const player=new Audio(storyPath('story/'+k+'-sister.mp3'))
  storyAudio=player;player.volume=preferenceVolume('voice')/100
  const still=()=>storyAudio===player&&state==='story'
  player.onended=()=>{if(still()){storyAudio=null;storyNote('音声の再生が終わりました。')}}
